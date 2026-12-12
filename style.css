@@ -1,0 +1,29 @@
+:root{--bg:#eef1ee;--ink:#17231f;--accent:#1c5d4a;--line:#cfd7d1;--card:#fff;--warn:#9a5b00}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 "Segoe UI",Roboto,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--accent);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5}
+h1{margin:0 0 10px;font-size:20px;font-weight:600}
+h2{font-size:17px;margin:24px 0 10px}
+nav{display:flex;gap:8px}
+nav button{flex:1;padding:12px;border:0;border-radius:6px;background:rgba(255,255,255,.18);color:#fff}
+nav button.active{background:#fff;color:var(--accent);font-weight:600}
+main{padding:16px;max-width:980px;margin:auto}
+.tab{display:none}.tab.active{display:block}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;background:var(--card);padding:16px;border:1px solid var(--line);border-radius:10px;margin-bottom:16px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px}
+input,select{padding:12px;font-size:16px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+button{padding:12px 16px;font-size:16px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff}
+button[type=button],td button{background:#fff;color:var(--accent)}
+:focus-visible{outline:3px solid #f2b705;outline-offset:1px}
+.row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+form .row{align-items:end}
+.row+.scroll{margin-top:12px}
+.row input{flex:1;min-width:180px}
+.file{border:1px solid var(--accent);color:var(--accent);padding:12px 16px;border-radius:6px;background:#fff;flex-direction:row;font-size:16px}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;font-weight:600;color:#4b5b55}
+#snote{grid-column:1/-1;font-size:14px;color:var(--warn);min-height:1.2em}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.show{opacity:1}

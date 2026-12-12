@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop Billing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Shop Billing</h1>
+  <nav id="tabs">
+    <button data-tab="products" class="active">Products</button>
+    <button data-tab="stockin">Stock In</button>
+  </nav>
+</header>
+<main>
+  <section id="products" class="tab active">
+    <form id="pform">
+      <input type="hidden" id="pid">
+      <label>Name<input id="pname" required></label>
+      <label>Short code<input id="pcode"></label>
+      <label>Unit
+        <select id="punit"><option>Carton</option><option>Box</option><option>Packet</option><option>Piece</option><option>Kg</option></select>
+      </label>
+      <label>Dukandar price<input id="pdp" type="number" step="0.01" min="0"></label>
+      <label>Walk-in price<input id="pwp" type="number" step="0.01" min="0"></label>
+      <div class="row"><button type="submit">Save product</button><button type="button" id="pcancel">Clear</button></div>
+    </form>
+    <div class="row">
+      <input id="psearch" placeholder="Search by name or code">
+      <label class="file">Import CSV<input type="file" id="pcsv" accept=".csv" hidden></label>
+    </div>
+    <div class="scroll"><table id="ptable"><thead><tr><th>Name</th><th>Code</th><th>Unit</th><th>Dukandar</th><th>Walk-in</th><th>Stock</th><th></th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section id="stockin" class="tab">
+    <form id="sform">
+      <label>Product<input id="sprod" list="plist" placeholder="Type a product name" required></label>
+      <datalist id="plist"></datalist>
+      <label>Quantity<input id="sqty" type="number" step="0.01" min="0.01" required></label>
+      <label>Purchase price<input id="sprice" type="number" step="0.01" min="0" required></label>
+      <label>Date<input id="sdate" type="date" required></label>
+      <label>Supplier (optional)<input id="ssup"></label>
+      <div id="snote"></div>
+      <button type="submit">Save stock in</button>
+    </form>
+    <h2>Recent stock in</h2>
+    <div class="scroll"><table id="stable"><thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Price</th><th>Supplier</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="lib/dexie.min.js"></script>
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

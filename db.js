@@ -1,0 +1,8 @@
+// Local database stored inside the tablet's browser (works offline).
+const db = new Dexie('shopdb');
+db.version(1).stores({
+  products: '++id, name, code',
+  stockIn: '++id, productId, date'
+});
+// Ask Chrome not to clear this data when storage runs low.
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
