@@ -27,3 +27,8 @@ th{font-size:13px;font-weight:600;color:#4b5b55}
 #snote{grid-column:1/-1;font-size:14px;color:var(--warn);min-height:1.2em}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.show{opacity:1}
+.seg{display:flex;gap:8px}.seg button{flex:1;background:#fff;color:var(--accent)}.seg button.on{background:var(--accent);color:#fff}
+.card{background:var(--card);padding:16px;border:1px solid var(--line);border-radius:10px;margin-bottom:16px;display:grid;gap:12px}
+.scroll+.card{margin-top:16px}.row label{flex:0 0 auto}.row label.grow{flex:1}
+.pin{width:110px;padding:8px}#btotals{font-size:18px}#btotals span{font-size:14px;color:var(--warn)}
+#bdone{border:2px solid var(--accent)}[hidden]{display:none!important}

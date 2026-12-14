@@ -6,3 +6,4 @@ db.version(1).stores({
 });
 // Ask Chrome not to clear this data when storage runs low.
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+db.version(2).stores({ bills: '++id, date, customerType' });

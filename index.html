@@ -10,12 +10,37 @@
 <header>
   <h1>Shop Billing</h1>
   <nav id="tabs">
-    <button data-tab="products" class="active">Products</button>
+    <button data-tab="billing" class="active">Billing</button>
+    <button data-tab="products">Products</button>
     <button data-tab="stockin">Stock In</button>
   </nav>
 </header>
 <main>
-  <section id="products" class="tab active">
+  <section id="billing" class="tab active">
+    <div class="card">
+      <div class="seg" id="ctype"><button type="button" data-t="Walk-in" class="on">Walk-in</button><button type="button" data-t="Dukandar">Dukandar</button></div>
+      <label>Customer name (optional)<input id="bname"></label>
+      <div class="row">
+        <label class="grow">Product<input id="bprod" list="blist" placeholder="Type a product name"></label>
+        <datalist id="blist"></datalist>
+        <label>Qty<input id="bqty" type="number" min="0.01" step="0.01" value="1"></label>
+        <button type="button" id="badd">Add</button>
+      </div>
+    </div>
+    <div class="scroll"><table id="btable"><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="card">
+      <div id="btotals"></div>
+      <label>Paid by<select id="bmode"><option>Cash</option><option>UPI</option><option>Card</option><option>Credit</option></select></label>
+      <button type="button" id="bsave">Save bill</button>
+    </div>
+    <div id="bdone" class="card" hidden>
+      <b id="bmsg"></b>
+      <button type="button" data-send="owner">Send owner copy on WhatsApp</button>
+      <button type="button" data-send="customer">Send customer copy on WhatsApp</button>
+      <button type="button" id="bnew">New bill</button>
+    </div>
+  </section>
+  <section id="products" class="tab">
     <form id="pform">
       <input type="hidden" id="pid">
       <label>Name<input id="pname" required></label>
@@ -51,6 +76,8 @@
 <div id="toast"></div>
 <script src="lib/dexie.min.js"></script>
 <script src="db.js"></script>
+<script src="config.js"></script>
 <script src="app.js"></script>
+<script src="billing.js"></script>
 </body>
 </html>

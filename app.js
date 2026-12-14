@@ -8,13 +8,14 @@ function toast(msg) { const t = $('toast'); t.textContent = msg; t.className = '
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#tabs button, .tab').forEach(e => e.classList.remove('active'));
   b.classList.add('active'); $(b.dataset.tab).classList.add('active');
-  if (b.dataset.tab === 'stockin') refreshStock(); else renderProducts();
+  const t = b.dataset.tab; if (t === 'stockin') refreshStock(); else if (t === 'billing') refreshBilling(); else renderProducts();
 });
 
 // ---- Products ----
 async function stockMap() {
   const m = {};
   await db.stockIn.each(s => { m[s.productId] = (m[s.productId] || 0) + s.qty; });
+  await db.bills.each(b => { if (b.status !== 'cancelled') b.items.forEach(i => { m[i.productId] = (m[i.productId] || 0) - i.qty; }); });
   return m;
 }
 async function renderProducts() {
