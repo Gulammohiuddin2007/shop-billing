@@ -11,6 +11,7 @@
   <h1>Shop Billing</h1>
   <nav id="tabs">
     <button data-tab="billing" class="active">Billing</button>
+    <button data-tab="bills">Bills</button>
     <button data-tab="products">Products</button>
     <button data-tab="stockin">Stock In</button>
   </nav>
@@ -38,6 +39,20 @@
       <button type="button" data-send="owner">Send owner copy on WhatsApp</button>
       <button type="button" data-send="customer">Send customer copy on WhatsApp</button>
       <button type="button" id="bnew">New bill</button>
+    </div>
+  </section>
+  <section id="bills" class="tab">
+    <div class="row"><input id="qbills" placeholder="Search by bill no, customer or date"></div>
+    <div class="scroll"><table id="billtable"><thead><tr><th>No</th><th>Date</th><th>Customer</th><th>Total</th><th>Net</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div id="bdetail" class="card" hidden>
+      <div id="bdhead"></div>
+      <div class="scroll"><table id="bditems"><thead><tr><th>Item</th><th>Sold</th><th>Price</th><th>Returned</th><th>Return now</th></tr></thead><tbody></tbody></table></div>
+      <div id="bdact">
+        <label>Refund as<select id="bref"><option>Cash back</option><option>Credit for next bill</option></select></label>
+        <button type="button" id="bret">Save return</button>
+        <button type="button" id="bcancel">Cancel this bill</button>
+      </div>
+      <button type="button" id="retsend" hidden>Send return note on WhatsApp</button>
     </div>
   </section>
   <section id="products" class="tab">
@@ -79,5 +94,6 @@
 <script src="config.js"></script>
 <script src="app.js"></script>
 <script src="billing.js"></script>
+<script src="bills.js"></script>
 </body>
 </html>
