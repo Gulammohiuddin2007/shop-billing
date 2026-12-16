@@ -12,6 +12,7 @@
   <nav id="tabs">
     <button data-tab="billing" class="active">Billing</button>
     <button data-tab="bills">Bills</button>
+    <button data-tab="customers">Customers</button>
     <button data-tab="products">Products</button>
     <button data-tab="stockin">Stock In</button>
   </nav>
@@ -20,7 +21,9 @@
   <section id="billing" class="tab active">
     <div class="card">
       <div class="seg" id="ctype"><button type="button" data-t="Walk-in" class="on">Walk-in</button><button type="button" data-t="Dukandar">Dukandar</button></div>
-      <label>Customer name (optional)<input id="bname"></label>
+      <label>Customer (type a name, or pick a saved one)<input id="bname" list="clist"></label>
+      <datalist id="clist"></datalist>
+      <div id="cnote"></div>
       <div class="row">
         <label class="grow">Product<input id="bprod" list="blist" placeholder="Type a product name"></label>
         <datalist id="blist"></datalist>
@@ -32,6 +35,7 @@
     <div class="card">
       <div id="btotals"></div>
       <label>Paid by<select id="bmode"><option>Cash</option><option>UPI</option><option>Card</option><option>Credit</option></select></label>
+      <label id="paidwrap" hidden>Paid now (optional, for Credit bills)<input id="bpaid" type="number" min="0" step="0.01"></label>
       <button type="button" id="bsave">Save bill</button>
     </div>
     <div id="bdone" class="card" hidden>
@@ -53,6 +57,29 @@
         <button type="button" id="bcancel">Cancel this bill</button>
       </div>
       <button type="button" id="retsend" hidden>Send return note on WhatsApp</button>
+    </div>
+  </section>
+  <section id="customers" class="tab">
+    <div class="card" id="owed"></div>
+    <form id="cform">
+      <input type="hidden" id="cid">
+      <label>Name<input id="cname" required></label>
+      <label>Type<select id="cstype"><option>Dukandar</option><option>Walk-in</option></select></label>
+      <label>WhatsApp number<input id="cwa" type="tel" placeholder="10 digits"></label>
+      <label>Usual payment (Rs)<input id="cusual" type="number" min="0" step="0.01"></label>
+      <div class="row"><button type="submit">Save customer</button><button type="button" id="ccancel">Clear</button></div>
+    </form>
+    <div class="scroll"><table id="ctable"><thead><tr><th>Name</th><th>Type</th><th>Balance</th><th>Usual</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div id="cdetail" class="card" hidden>
+      <div id="chead"></div>
+      <div class="row">
+        <label>Amount (Rs)<input id="cpay" type="number" min="0" step="0.01"></label>
+        <label>Mode<select id="cmode"><option>Cash</option><option>UPI</option><option>Card</option></select></label>
+        <button type="button" id="cpayb">Record payment</button>
+      </div>
+      <button type="button" id="crcpt" hidden>Send receipt on WhatsApp</button>
+      <button type="button" id="cstmt">Send statement on WhatsApp</button>
+      <div class="scroll"><table id="chist"><thead><tr><th>Date</th><th>What</th><th>Amount</th><th>Balance</th><th></th></tr></thead><tbody></tbody></table></div>
     </div>
   </section>
   <section id="products" class="tab">
@@ -95,5 +122,6 @@
 <script src="app.js"></script>
 <script src="billing.js"></script>
 <script src="bills.js"></script>
+<script src="customers.js"></script>
 </body>
 </html>

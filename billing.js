@@ -47,14 +47,17 @@ $('bsave').onclick = async () => {
   if (!lines.length) { toast('Add at least one item'); return; }
   const low = lines.find(l => lastCost[l.p.id] != null && l.charged < lastCost[l.p.id]);
   if (low && !confirm(low.p.name + ' is below its purchase price (' + lastCost[low.p.id] + '). Save anyway?')) return;
+  if ($('bmode').value === 'Credit' && !curCust) { toast('Choose a saved customer for Credit bills'); return; }
   const t = totals(), d = new Date();
   const bill = {
     date: today(), time: d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }),
-    customerType: ctype, customerName: $('bname').value.trim() || ctype,
+    customerType: ctype, customerName: $('bname').value.trim() || ctype, customerId: curCust ? curCust.id : null,
     items: lines.map(l => ({ productId: l.p.id, name: l.p.name, unit: l.p.unit, qty: l.qty, listed: l.listed, charged: l.charged })),
     subtotal: t.listed, total: t.total, mode: $('bmode').value, status: 'saved'
   };
   bill.id = await db.bills.add(bill);
+  const paid = Number($('bpaid').value);
+  if (bill.mode === 'Credit' && paid > 0) await db.payments.add({ customerId: curCust.id, billId: bill.id, date: bill.date, time: bill.time, amount: Math.min(paid, bill.total), mode: 'Cash', note: 'paid at billing', status: 'ok' });
   lastBill = bill; lines = []; drawLines();
   $('bmsg').textContent = 'Bill ' + String(bill.id).padStart(4, '0') + ' saved. Total Rs ' + money(bill.total);
   $('bdone').hidden = false;
@@ -79,6 +82,6 @@ function billText(b, owner) {
 $('bdone').onclick = e => {
   const k = e.target.dataset.send;
   if (k) window.open('https://wa.me/' + (k === 'owner' ? SHOP.ownerWhatsApp : '') + '?text=' + encodeURIComponent(billText(lastBill, k === 'owner')), '_blank');
-  if (e.target.id === 'bnew') { $('bdone').hidden = true; $('bname').value = ''; refreshBilling(); }
+  if (e.target.id === 'bnew') { $('bdone').hidden = true; $('bname').value = ''; $('bpaid').value = ''; curCust = null; $('cnote').textContent = ''; refreshBilling(); }
 };
 refreshBilling();

@@ -8,3 +8,8 @@ db.version(1).stores({
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
 db.version(2).stores({ bills: '++id, date, customerType' });
 db.version(3).stores({ returns: '++id, billId, date' });
+db.version(4).stores({
+  bills: '++id, date, customerType, customerId',
+  customers: '++id, name',
+  payments: '++id, customerId, date'
+});

@@ -33,3 +33,4 @@ th{font-size:13px;font-weight:600;color:#4b5b55}
 .pin{width:110px;padding:8px}#btotals{font-size:18px}#btotals span{font-size:14px;color:var(--warn)}
 #bdone{border:2px solid var(--accent)}[hidden]{display:none!important}
 #bdact{display:grid;gap:12px}#bdhead{line-height:1.6}
+#cnote{font-size:14px;color:var(--warn);min-height:1.2em}.neg{color:#b00020}.dim{opacity:.5;text-decoration:line-through}.big{font-size:20px}#owed{font-size:18px}
