@@ -9,6 +9,7 @@
 <body>
 <header>
   <h1>Shop Billing</h1>
+  <div id="bk"></div>
   <nav id="tabs">
     <button data-tab="billing" class="active">Billing</button>
     <button data-tab="bills">Bills</button>
@@ -16,6 +17,8 @@
     <button data-tab="products">Products</button>
     <button data-tab="stockin">Stock In</button>
     <button data-tab="repack">Repack</button>
+    <button data-tab="reports">Reports</button>
+    <button data-tab="backup">Backup</button>
   </nav>
 </header>
 <main>
@@ -100,6 +103,32 @@
     <h2>Recent repacks</h2>
     <div class="scroll"><table id="rhist"><thead><tr><th>Date</th><th>Opened</th><th>Made</th><th>Waste</th><th></th></tr></thead><tbody></tbody></table></div>
   </section>
+  <section id="reports" class="tab">
+    <div class="card"><label>Date<input id="rdate" type="date"></label><div id="rsumm"></div></div>
+    <div class="scroll"><table id="ritems"><thead><tr><th>Item</th><th>Qty</th><th>Sales</th><th>Profit</th></tr></thead><tbody></tbody></table></div>
+    <h2>Check these: negative stock</h2>
+    <div class="scroll"><table id="rneg"><thead><tr><th>Item</th><th>Stock</th></tr></thead><tbody></tbody></table></div>
+    <h2>Low stock</h2>
+    <div class="row"><label>At or below<input id="rthr" type="number" min="0" value="2"></label></div>
+    <div class="scroll"><table id="rlow"><thead><tr><th>Item</th><th>Stock</th></tr></thead><tbody></tbody></table></div>
+    <h2>Top sellers, last 30 days</h2>
+    <div class="scroll"><table id="rtop"><thead><tr><th>Item</th><th>Qty sold</th></tr></thead><tbody></tbody></table></div>
+    <h2>In stock but not sold in 30 days</h2>
+    <div class="card" id="rslow"></div>
+  </section>
+  <section id="backup" class="tab">
+    <div class="card"><b>Backup</b><span>Do this every night at closing. Save to the SD card, then share to Google Drive.</span>
+      <button type="button" id="bkgo">Backup now (save file)</button>
+      <button type="button" id="bkshare">Share backup (Drive / WhatsApp)</button>
+      <button type="button" id="bkcsv">Export readable CSV files</button></div>
+    <div class="card"><b>Restore</b><span>Replaces all data on this device with a backup file.</span>
+      <label class="file">Choose backup file<input type="file" id="bkfile" accept=".json,application/json" hidden></label></div>
+    <div class="card"><b>PIN</b><div id="pinstate"></div>
+      <label>Current PIN (if set)<input id="pincur" type="password" inputmode="numeric"></label>
+      <label>New PIN (4 to 8 digits)<input id="pinnew" type="password" inputmode="numeric"></label>
+      <button type="button" id="pinset">Save PIN</button><button type="button" id="pinoff">Remove PIN</button><button type="button" id="pinlock">Lock now</button></div>
+    <div class="card"><b>Warning</b><span>Do not clear Chrome's site data or uninstall the app. That deletes the shop data. Make a backup first.</span></div>
+  </section>
   <section id="products" class="tab">
     <form id="pform">
       <input type="hidden" id="pid">
@@ -134,6 +163,7 @@
     <div class="scroll"><table id="stable"><thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Price</th><th>Supplier</th></tr></thead><tbody></tbody></table></div>
   </section>
 </main>
+<div id="lock" hidden><div class="card"><b>Enter PIN</b><input id="lpin" type="password" inputmode="numeric" autocomplete="off"><button type="button" id="lbtn">Unlock</button><div id="lmsg"></div></div></div>
 <div id="toast"></div>
 <script src="lib/dexie.min.js"></script>
 <script src="db.js"></script>
@@ -143,5 +173,7 @@
 <script src="bills.js"></script>
 <script src="customers.js"></script>
 <script src="repack.js"></script>
+<script src="reports.js"></script>
+<script src="backup.js"></script>
 </body>
 </html>

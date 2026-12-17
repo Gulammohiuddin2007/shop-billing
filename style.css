@@ -35,3 +35,6 @@ th{font-size:13px;font-weight:600;color:#4b5b55}
 #bdact{display:grid;gap:12px}#bdhead{line-height:1.6}
 #cnote{font-size:14px;color:var(--warn);min-height:1.2em}.neg{color:#b00020}.dim{opacity:.5;text-decoration:line-through}.big{font-size:20px}#owed{font-size:18px}
 nav{overflow-x:auto}nav button{white-space:nowrap;padding:12px 8px}
+#bk{font-size:13px;margin:-4px 0 8px;opacity:.9}#bk.bad{display:inline-block;background:#b00020;color:#fff;padding:2px 10px;border-radius:12px;opacity:1;font-weight:600}
+#lock{position:fixed;inset:0;background:var(--bg);z-index:100;display:grid;place-items:center;padding:16px}#lock .card{width:min(320px,100%)}
+.card span{font-size:14px;color:#4b5b55}.card small{color:#4b5b55}

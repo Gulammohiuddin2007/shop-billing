@@ -8,7 +8,7 @@ function toast(msg) { const t = $('toast'); t.textContent = msg; t.className = '
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#tabs button, .tab').forEach(e => e.classList.remove('active'));
   b.classList.add('active'); $(b.dataset.tab).classList.add('active');
-  const t = b.dataset.tab; if (t === 'stockin') refreshStock(); else if (t === 'billing') refreshBilling(); else if (t === 'bills') refreshBills(); else if (t === 'customers') refreshCustomers(); else if (t === 'repack') refreshRepack(); else renderProducts();
+  const t = b.dataset.tab; if (t === 'stockin') refreshStock(); else if (t === 'billing') refreshBilling(); else if (t === 'bills') refreshBills(); else if (t === 'customers') refreshCustomers(); else if (t === 'repack') refreshRepack(); else if (t === 'reports') refreshReports(); else if (t === 'backup') refreshBackup(); else renderProducts();
 });
 
 // ---- Products ----
