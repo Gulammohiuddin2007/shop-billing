@@ -5,6 +5,7 @@ const nowT = () => new Date().toLocaleTimeString('en-IN', { hour: 'numeric', min
 async function balances() {
   const [bills, rets, pays] = await Promise.all([db.bills.toArray(), db.returns.toArray(), db.payments.toArray()]);
   const bal = {}, bmap = {};
+  (await db.customers.toArray()).forEach(c => { if (c.openingBalance) bal[c.id] = c.openingBalance; });
   bills.forEach(b => { bmap[b.id] = b; if (b.customerId && b.status !== 'cancelled' && b.mode === 'Credit') bal[b.customerId] = (bal[b.customerId] || 0) + b.total; });
   rets.forEach(r => { const b = bmap[r.billId]; if (b && b.customerId && b.status !== 'cancelled' && (b.mode === 'Credit' || r.refund === 'Credit for next bill')) bal[b.customerId] = (bal[b.customerId] || 0) - r.amount; });
   pays.forEach(p => { if (p.status !== 'cancelled') bal[p.customerId] = (bal[p.customerId] || 0) - p.amount; });
@@ -13,10 +14,12 @@ async function balances() {
 async function ledger(cid) {
   const [bills, rets, pays] = await Promise.all([db.bills.where('customerId').equals(cid).toArray(), db.returns.toArray(), db.payments.where('customerId').equals(cid).toArray()]);
   const bmap = {}, ev = []; bills.forEach(b => { bmap[b.id] = b; });
+  const cu = await db.customers.get(cid);
+  if (cu && cu.openingBalance) ev.push({ date: cu.openingDate || '', sd: '0000-00-00', k: -1, id: 0, label: 'Opening balance', delta: cu.openingBalance });
   bills.forEach(b => { if (b.status !== 'cancelled' && b.mode === 'Credit') ev.push({ date: b.date, k: 0, id: b.id, label: 'Bill ' + pad(b.id), delta: b.total }); });
   rets.forEach(r => { const b = bmap[r.billId]; if (b && b.status !== 'cancelled' && (b.mode === 'Credit' || r.refund === 'Credit for next bill')) ev.push({ date: r.date, k: 1, id: r.id, label: 'Return, bill ' + pad(b.id), delta: -r.amount }); });
   pays.forEach(p => ev.push({ date: p.date, k: 2, id: p.id, label: 'Payment (' + p.mode + ')' + (p.note ? ', ' + p.note : ''), delta: -p.amount, pay: p.id, cancelled: p.status === 'cancelled' }));
-  ev.sort((a, b) => a.date.localeCompare(b.date) || a.k - b.k || a.id - b.id);
+  ev.sort((a, b) => (a.sd || a.date).localeCompare(b.sd || b.date) || a.k - b.k || a.id - b.id);
   let run = 0; ev.forEach(x => { if (!x.cancelled) run += x.delta; x.bal = run; });
   return { ev, balance: run };
 }
@@ -39,7 +42,8 @@ $('cform').onsubmit = async e => {
   e.preventDefault();
   const id = $('cid').value ? Number($('cid').value) : null, name = $('cname').value.trim();
   if (allCust.some(c => c.id !== id && c.name.toLowerCase() === name.toLowerCase())) { toast('A customer with this name already exists'); return; }
-  const rec = { name, type: $('cstype').value, whatsapp: $('cwa').value.trim(), usualPayment: num($('cusual').value) };
+  const rec = { name, type: $('cstype').value, whatsapp: $('cwa').value.trim(), usualPayment: num($('cusual').value), openingBalance: num($('copen').value) || 0 };
+  const old = id ? await db.customers.get(id) : null; rec.openingDate = (old && old.openingDate) || today();
   if (id) await db.customers.update(id, rec); else await db.customers.add(rec);
   clearC(); toast('Customer saved'); refreshCustomers();
 };
@@ -48,7 +52,7 @@ $('ctable').onclick = async e => {
   if (o) showCust(Number(o));
   if (ed) {
     const c = await db.customers.get(Number(ed));
-    $('cid').value = c.id; $('cname').value = c.name; $('cstype').value = c.type; $('cwa').value = c.whatsapp || ''; $('cusual').value = c.usualPayment ?? '';
+    $('cid').value = c.id; $('cname').value = c.name; $('cstype').value = c.type; $('cwa').value = c.whatsapp || ''; $('cusual').value = c.usualPayment ?? ''; $('copen').value = c.openingBalance || '';
     window.scrollTo(0, 0);
   }
 };

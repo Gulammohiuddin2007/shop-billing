@@ -13,3 +13,4 @@ db.version(4).stores({
   customers: '++id, name',
   payments: '++id, customerId, date'
 });
+db.version(5).stores({ repacks: '++id, date' });
