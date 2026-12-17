@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shop Billing</title>
 <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1c5d4a">
 </head>
 <body>
 <header>
@@ -175,5 +177,6 @@
 <script src="repack.js"></script>
 <script src="reports.js"></script>
 <script src="backup.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
